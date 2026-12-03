@@ -19,8 +19,8 @@ mammography, and ultrasound imaging modalities with 12 clinical features is used
 |---|---|
 | `SLN_Prediction.z01` | Portable Windows x64 application, Volume 1 of 3, 1 GB |
 | `SLN_Prediction.z02` | Portable Windows x64 application, Volume 2 of 3, 1 GB |
-| `SLN_Prediction.zip` | Portable Windows x64 application, Volume 3 of 3, 657 MiB |
-| `Test_data.zip`  | Two compressed test samples that have been de-identified, 341 MiB |
+| `SLN_Prediction.zip` | Portable Windows x64 application, Volume 3 of 3, 646 MiB |
+| `Test_data.zip`  | Two compressed test samples that have been de-identified, 143 MiB |
 | `VLVI_HAF_Prediction_System_README.md` | This guide |
 
 The archive is self-contained. Python, PyTorch and the model weights do not need
@@ -31,20 +31,20 @@ to be installed separately.
 | Property | Value |
 |---|---|
 | File name | `SLN_Prediction.z01` |
-| Size | 1,073,741,824 bytes (1 GB) |
-| SHA-256 | `DCAB2A002F3E18AE85D271B8EE58E8E3BCD6F5AD5C838A6B64AAD6D5A6220D71` |
+| Size | 1 GB |
+| SHA-256 | `cbc331871b0a874181048f27144971f0dc4070f6638f7f6858f397dbd87e75ab` |
 |---|---|
 | File name | `SLN_Prediction.z02` |
-| Size | 1,073,741,824 bytes (1 GB) |
-| SHA-256 | `423768647A73B63F9F25B1851DD336FA8B4149DEB1673AF015F2A7A5E23E2A83` |
+| Size | 1 GB |
+| SHA-256 | `2dbf2bdfb877215acb90facaa31b3dfe5fd2d242ffb0bd6ba1e7cad01603a537` |
 |---|---|
 | File name | `SLN_Prediction.zip` |
-| Size | 688,396,430 bytes (657 MiB) |
-| SHA-256 | `0F6BF94F7749F96C14BA1CB2B4AE8007E378341426BC1848E949A5AC673EEB60` |
+| Size | 646 MiB |
+| SHA-256 | `d2f674b1a0307a8f610f4fd4935b33e843a9cd0914d13f89223e7c862fa3804e` |
 |---|---|
 | File name | `Test_data.zip` |
-| Size | 358,462,560 bytes (341 MiB) |
-| SHA-256 | `8BDF941D2F4A12498DCAB45FD5915BC5DA29E8770C5E635ED955840B259E3EB1` |
+| Size | 143 MiB |
+| SHA-256 | `97b7673afda981219ec53329d73dab92a5f79e354f36d859f2b6793431a2585f` |
 
 ---
 
@@ -79,13 +79,13 @@ Get-FileHash -Algorithm SHA256 ".\Test_data.zip"
 
 The hash must match.
 
-`DCAB2A002F3E18AE85D271B8EE58E8E3BCD6F5AD5C838A6B64AAD6D5A6220D71` for `SLN_Prediction.z01`.
+`cbc331871b0a874181048f27144971f0dc4070f6638f7f6858f397dbd87e75ab` for `SLN_Prediction.z01`.
 
-`423768647A73B63F9F25B1851DD336FA8B4149DEB1673AF015F2A7A5E23E2A83` for `SLN_Prediction.z02`.
+`2dbf2bdfb877215acb90facaa31b3dfe5fd2d242ffb0bd6ba1e7cad01603a537` for `SLN_Prediction.z02`.
 
-`0F6BF94F7749F96C14BA1CB2B4AE8007E378341426BC1848E949A5AC673EEB60` for `SLN_Prediction.zip`.
+`d2f674b1a0307a8f610f4fd4935b33e843a9cd0914d13f89223e7c862fa3804e` for `SLN_Prediction.zip`.
 
-`8BDF941D2F4A12498DCAB45FD5915BC5DA29E8770C5E635ED955840B259E3EB1` for `Test_data.zip`.
+`97b7673afda981219ec53329d73dab92a5f79e354f36d859f2b6793431a2585f` for `Test_data.zip`.
 
 4. Extract the archive to a local folder, for example `D:\SLN_Prediction`
    and `D:\test_data`. Do not run the application from inside the ZIP file.
@@ -168,9 +168,9 @@ Two de-identified example cases are included in `test_data/` so the software
 can be exercised without collecting new cases. For example, in `case1_Clinical_info.csv`
 
 
-| ID | Laterality | Multifocality(Tumor number) | Age | Location(nine) | Tumor size US length | Tumor size US width | Tumor size MG | Tumor size MRI | cT | Axillary US | Calcification | Breast density | SLN(Positive or Negative) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `case1` | Left | Unifocal    | 45    | UIQ    | 1.7  | 1.1  | 2.1   | 2    | T1    | Negative | No    | C    | Positive |
+| ID | Laterality | Multifocality(Tumor number) | Age | Location(nine) | Tumor size US length | Tumor size US width | Tumor size MG | Tumor size MRI | cT | Axillary US | Calcification | Breast density | LVI(Present or Absent) | SLN(Positive or Negative) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `case1` | Right | Multifocal   | 33   | UOQ   | 2.6  | 1.4  | 2.3   | 2.2   | T2    | Negative | No    | D   | Present  | Positive |
 
 
 Each case already contains all six image views, and their corresponding `GTV`, `GTVnd1` 
@@ -226,11 +226,11 @@ will be generated additionally in `test_results/case1/US_H/`, `test_results/case
 
 | DCE sagittal | DCE transverse |
 |---|---|
-| <img src="images/06_DCE_sagittal.png" alt="Grad-CAM, DCE sagittal" width="200"> | <img src="images/06_DCE_transverse.png" alt="Grad-CAM, DCE transverse" width="200"> |
+| <img src="images/06_MR_DCE_sagittal.png" alt="Grad-CAM, DCE sagittal" width="200"> | <img src="images/06_MR_DCE_transverse.png" alt="Grad-CAM, DCE transverse" width="200"> |
 
 | DWI sagittal | DWI transverse |
 |---|---|
-| <img src="images/06_DWI_sagittal.png" alt="Grad-CAM, DWI sagittal" width="200"> | <img src="images/06_DWI_transverse.png" alt="Grad-CAM, DWI transverse" width="200"> |
+| <img src="images/06_MR_DWI_sagittal.png" alt="Grad-CAM, DWI sagittal" width="200"> | <img src="images/06_MR_DWI_transverse.png" alt="Grad-CAM, DWI transverse" width="200"> |
 
 
 The Grad-CAM attention map here is generated based on ONNX model weights. 
